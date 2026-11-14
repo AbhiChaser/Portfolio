@@ -1,0 +1,220 @@
+@use "variables" as *;
+@use "mixins" as *;
+@use "animations" as *;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: $bg-void;
+  color: $text-primary;
+  font-family: $font-sans;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: $bg-void;
+  color: $text-primary;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+// Background noise & ambient gradient
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.ambient-glow-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 20%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.04) 0%, rgba(139, 92, 246, 0.02) 40%, transparent 70%);
+    filter: blur(80px);
+    opacity: 0.6;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: 15%;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.03) 0%, rgba(0, 229, 255, 0.02) 50%, transparent 70%);
+    filter: blur(100px);
+    opacity: 0.5;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Global Containers
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  @include respond-to(md) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.container-wide {
+  width: 100%;
+  max-width: $container-wide;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+// Section Base Styling
+.portfolio-section {
+  position: relative;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+  z-index: 10;
+
+  @include respond-to(md) {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.section-header {
+  margin-bottom: 3.5rem;
+
+  @include respond-to(md) {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.section-eyebrow {
+  @include section-eyebrow;
+  margin-bottom: 0.75rem;
+
+  .bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $accent-cyan;
+    box-shadow: 0 0 10px $accent-cyan;
+    display: inline-block;
+  }
+}
+
+.section-title {
+  @include display-headline;
+  font-size: clamp(2rem, 4vw + 1rem, 3.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+
+  .gradient-highlight {
+    background: linear-gradient(135deg, #ffffff 30%, $accent-cyan 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .rainbow-highlight {
+    @include rainbow-text;
+  }
+}
+
+.section-subtitle {
+  margin-top: 1rem;
+  color: $text-secondary;
+  font-size: 1.125rem;
+  max-width: 680px;
+  line-height: 1.7;
+
+  @include respond-to(md) {
+    font-size: 1rem;
+  }
+}
+
+// Scrollbars
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-void;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(0, 229, 255, 0.4);
+  }
+}
+
+// Reduced Motion Accessibility
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body.reduced-motion {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

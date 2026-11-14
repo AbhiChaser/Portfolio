@@ -1,0 +1,191 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.navbarHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $nav-height;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: all $transition-standard;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    background: rgba(3, 3, 5, 0.85);
+    border-bottom: 1px solid $border-subtle;
+    height: 70px;
+  }
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+
+  .brandDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $rainbow-glow;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  }
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+
+  @include respond-to(lg) {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-secondary;
+  transition: color 0.25s ease;
+  padding: 0.35rem 0;
+
+  &:hover {
+    color: #ffffff;
+  }
+
+  &.active {
+    color: $accent-cyan;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: $accent-cyan;
+      box-shadow: 0 0 8px $accent-cyan;
+      border-radius: 2px;
+    }
+  }
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.motionToggle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-secondary;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all $transition-standard;
+
+  &:hover {
+    color: #ffffff;
+    border-color: $border-light;
+  }
+
+  &.reduced {
+    color: $accent-amber;
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.08);
+  }
+
+  @include respond-to(sm) {
+    display: none;
+  }
+}
+
+.mobileMenuBtn {
+  display: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-subtle;
+  color: #ffffff;
+  padding: 0.5rem;
+  border-radius: 6px;
+
+  @include respond-to(lg) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// Mobile Drawer Overlay
+.mobileDrawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 3, 5, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  justify-content: space-between;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.drawerLink {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transition: all 0.25s ease;
+
+  &:hover, &.active {
+    color: #ffffff;
+    transform: translateX(10px);
+  }
+}
+
+.drawerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid $border-subtle;
+  padding-top: 1.5rem;
+}

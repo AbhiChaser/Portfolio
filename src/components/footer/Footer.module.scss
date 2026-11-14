@@ -1,0 +1,62 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.footer {
+  position: relative;
+  padding: 3rem 0 2rem;
+  border-top: 1px solid $border-subtle;
+  z-index: 10;
+}
+
+.footerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.footerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $accent-cyan;
+}
+
+.footerMid {
+  font-size: 0.8125rem;
+  color: $text-muted;
+  text-align: center;
+}
+
+.backToTop {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-secondary;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all $transition-standard;
+
+  &:hover {
+    color: $accent-cyan;
+    border-color: rgba(0, 229, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}

@@ -1,69 +1,62 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import dynamic from "next/dynamic";
+import { Navbar } from "@/components/navigation/Navbar";
+import { AboutSection } from "@/components/about/AboutSection";
+import { SkillsSection } from "@/components/skills/SkillsSection";
+import { ProjectsSection } from "@/components/projects/ProjectsSection";
+import { EducationSection } from "@/components/education/EducationSection";
+import { AchievementsSection } from "@/components/achievements/AchievementsSection";
+import { CertificationsSection } from "@/components/certifications/CertificationsSection";
+import { QuotesSection } from "@/components/quotes/QuotesSection";
+import { ContactSection } from "@/components/contact/ContactSection";
+import { Footer } from "@/components/footer/Footer";
+
+// Dynamic import for the WebGL dragon intro — client only, no SSR
+const DragonIntro = dynamic(
+  () =>
+    import("@/components/intro/DragonIntro").then((mod) => ({
+      default: mod.DragonIntro,
+    })),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        style={{
+          width: "100vw",
+          height: "100vh",
+          background: "#030305",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#94a3b8",
+          fontFamily: "monospace",
+          fontSize: "0.875rem",
+          letterSpacing: "0.15em",
+        }}
+      >
+        INITIALIZING EXPERIENCE...
+      </div>
+    ),
+  }
+);
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+      <main>
+        <DragonIntro />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <EducationSection />
+        <AchievementsSection />
+        <CertificationsSection />
+        <QuotesSection />
+        <ContactSection />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

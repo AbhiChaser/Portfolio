@@ -1,0 +1,145 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 4rem;
+  align-items: center;
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.portraitCard {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: $bg-card;
+  border: 1px solid $border-subtle;
+  padding: 1rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.3) 0%, transparent 60%, rgba(236, 72, 153, 0.25) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+.portraitInner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.portraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.05) saturate(1.02);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+.portraitBadges {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+  background: rgba(8, 8, 12, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badgeTitle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-cyan;
+}
+
+.badgeSub {
+  font-size: 0.8125rem;
+  color: $text-primary;
+  font-weight: 500;
+}
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.editorialQuote {
+  font-size: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+  border-left: 2px solid $accent-cyan;
+  padding-left: 1.5rem;
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+
+  @include respond-to(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.focusItem {
+  background: rgba(14, 15, 22, 0.6);
+  border: 1px solid $border-subtle;
+  padding: 1.25rem;
+  border-radius: 10px;
+  transition: all $transition-standard;
+
+  &:hover {
+    border-color: rgba(0, 229, 255, 0.3);
+    background: rgba(22, 24, 36, 0.8);
+    transform: translateY(-3px);
+  }
+}
+
+.focusItemIcon {
+  color: $accent-cyan;
+  margin-bottom: 0.75rem;
+}
+
+.focusItemTitle {
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: $text-primary;
+  margin-bottom: 0.35rem;
+}
+
+.focusItemDesc {
+  font-size: 0.875rem;
+  color: $text-secondary;
+  line-height: 1.5;
+}

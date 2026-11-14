@@ -1,0 +1,74 @@
+@use "variables" as *;
+
+// Responsive Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1536px;
+
+@mixin respond-to($bp) {
+  @if $bp == sm {
+    @media (max-width: #{$bp-sm}) { @content; }
+  } @else if $bp == md {
+    @media (max-width: #{$bp-md}) { @content; }
+  } @else if $bp == lg {
+    @media (max-width: #{$bp-lg}) { @content; }
+  } @else if $bp == xl {
+    @media (max-width: #{$bp-xl}) { @content; }
+  } @else if $bp == 2xl {
+    @media (max-width: #{$bp-2xl}) { @content; }
+  }
+}
+
+@mixin min-width($bp) {
+  @if $bp == sm {
+    @media (min-width: #{$bp-sm + 1}) { @content; }
+  } @else if $bp == md {
+    @media (min-width: #{$bp-md + 1}) { @content; }
+  } @else if $bp == lg {
+    @media (min-width: #{$bp-lg + 1}) { @content; }
+  } @else if $bp == xl {
+    @media (min-width: #{$bp-xl + 1}) { @content; }
+  }
+}
+
+// Glass & Surface Mixins
+@mixin surface-glass {
+  background: $bg-card;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid $border-subtle;
+}
+
+@mixin surface-glass-hover {
+  background: $bg-card-hover;
+  border-color: $border-light;
+}
+
+// Typography Utilities
+@mixin display-headline {
+  font-family: $font-display;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: $text-primary;
+}
+
+@mixin section-eyebrow {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $accent-cyan;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@mixin rainbow-text {
+  background: $rainbow-text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

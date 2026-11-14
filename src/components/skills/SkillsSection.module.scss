@@ -1,0 +1,149 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.categoryTabs {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2.5rem;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+}
+
+.tabBtn {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  background: rgba(14, 15, 22, 0.7);
+  border: 1px solid $border-subtle;
+  color: $text-secondary;
+  white-space: nowrap;
+  transition: all $transition-standard;
+
+  &:hover {
+    color: #ffffff;
+    border-color: $border-light;
+  }
+
+  &.activeTab {
+    color: #030305;
+    background: #ffffff;
+    font-weight: 700;
+    border-color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+  }
+}
+
+.categoryCard {
+  background: $bg-card;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  transition: all $transition-standard;
+
+  @include respond-to(md) {
+    padding: 1.5rem;
+  }
+
+  &:hover {
+    border-color: rgba(0, 229, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid $border-subtle;
+  padding-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.categoryTitle {
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.categorySubtitle {
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: $text-secondary;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.skillItem {
+  background: rgba(22, 24, 36, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 1.25rem;
+  position: relative;
+  transition: all $transition-standard;
+
+  &:hover {
+    border-color: rgba(0, 229, 255, 0.4);
+    background: rgba(22, 24, 36, 0.85);
+    transform: translateY(-2px);
+  }
+}
+
+.skillNameRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.skillName {
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #ffffff;
+}
+
+.skillTag {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: $accent-cyan;
+}
+
+.skillDesc {
+  font-size: 0.8125rem;
+  color: $text-secondary;
+  line-height: 1.45;
+}
+
+.architecturesNote {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
