@@ -3,8 +3,8 @@ export interface Project {
   number: string;
   title: string;
   tagline: string;
-  category: "Machine Learning" | "3D Game Development";
-  status: "Completed" | "In Progress" | "Prototype";
+  category: "Machine Learning" | "ML Platform & Benchmarking" | "3D Game Development";
+  status: "Completed" | "Live Deployment" | "In Progress" | "Prototype";
   algorithm?: string;
   stack: string[];
   summary: string;
@@ -13,115 +13,153 @@ export interface Project {
   highlights: string[];
   themeColor: string;
   accentGlow: string;
+  liveUrl?: string;
   isFantasy?: boolean;
 }
 
 export const projectsData: Project[] = [
   {
-    id: "car-price-predictor",
+    id: "optimal",
     number: "01",
-    title: "Car Price Predictor",
-    tagline: "Supervised Regression Model for Automotive Valuation",
-    category: "Machine Learning",
-    status: "Completed",
-    algorithm: "Linear Regression",
-    stack: ["Python", "Pandas", "Scikit-learn"],
+    title: "OptiMAL",
+    tagline: "Interactive Machine Learning Experimentation & Benchmarking Platform",
+    category: "ML Platform & Benchmarking",
+    status: "Live Deployment",
+    algorithm: "19 Classification & Regression Algorithms",
+    stack: ["Python", "Streamlit", "Scikit-learn", "SHAP", "Pandas", "NumPy"],
+    liveUrl: "https://optimal-v1.streamlit.app/",
     summary:
-      "A predictive machine learning system designed to estimate vehicle market prices based on historical automotive attributes and specifications.",
+      "OptiMAL is an interactive machine learning experimentation and automated benchmarking platform supporting 19 classification and regression models with leak-free preprocessing, hyperparameter optimization, and SHAP explainability.",
     keyDetails: [
-      "Engineered data preprocessing pipeline using Pandas to handle raw vehicular feature distributions, categorical variables, and missing entries.",
-      "Partitioned datasets using scikit-learn train-test splitting to ensure unbiased evaluation across unseen test distributions.",
-      "Trained a Linear Regression baseline algorithm to model continuous price dependencies across vehicle parameters.",
-      "Conducted rigorous model performance validation using statistical regression metrics: R² (Coefficient of Determination), Mean Absolute Error (MAE), and Mean Squared Error (MSE)."
+      "Engineered automated benchmarking engine evaluating up to 19 classification and regression algorithms side-by-side with stratified cross-validation.",
+      "Integrated leak-free preprocessing pipelines with automatic imputation, categorical encoding, and feature scaling.",
+      "Implemented hyperparameter tuning workflows utilizing GridSearchCV and RandomizedSearchCV across multi-parameter search spaces.",
+      "Built comprehensive evaluation dashboard with performance metrics, overfitting diagnostics, interactive visualizations, and feature importance.",
+      "Integrated SHAP (SHapley Additive exPlanations) for global and local model interpretability and explainable AI.",
+      "Empowered users to compare models through interactive leaderboards, run real-time inference predictions, and export reproducible Python deployment code and reports."
     ],
     metricsOrEvaluation: [
-      "Evaluation Metric: R² (Goodness of Fit)",
-      "Loss Metric: Mean Absolute Error (MAE)",
-      "Variance Metric: Mean Squared Error (MSE)"
+      "Supported Models: 19 Classification & Regression Estimators",
+      "Optimization: GridSearchCV & RandomizedSearchCV Tuning",
+      "Validation Protocol: Stratified K-Fold Cross-Validation & Overfitting Diagnostics",
+      "Explainability: SHAP Summary & Dependence Visualizations",
+      "Live Deployment: Hosted on Streamlit Cloud"
     ],
-    highlights: ["Data Preprocessing Pipeline", "Train-Test Validation", "Linear Regression Fit", "R² / MAE / MSE Auditing"],
+    highlights: [
+      "19 Supervised ML Models",
+      "Automated Benchmarking",
+      "SHAP Explainability",
+      "Leak-Free Pipelines",
+      "Grid & Random Search",
+      "Leaderboard & Code Export"
+    ],
     themeColor: "#00E5FF",
-    accentGlow: "rgba(0, 229, 255, 0.25)"
-  },
-  {
-    id: "life-insurance-predictor",
-    number: "02",
-    title: "Life Insurance Predictor",
-    tagline: "Non-Linear Decision Tree Regression for Policy Premium Estimation",
-    category: "Machine Learning",
-    status: "Completed",
-    algorithm: "Decision Tree Regressor",
-    stack: ["Python", "Pandas", "Scikit-learn"],
-    summary:
-      "A machine learning regression model built to forecast insurance premiums and policy risk profiles by analyzing demographic and health indicators.",
-    keyDetails: [
-      "Constructed structured data preparation workflows utilizing Pandas for categorical encoding and feature normalization.",
-      "Utilized train-test splitting protocols to separate training observations from validation cases.",
-      "Implemented a Decision Tree Regressor to capture non-linear interactions and branch-based demographic decision thresholds.",
-      "Assessed predictive accuracy and residual errors through systematic calculation of R², MAE, and MSE."
-    ],
-    metricsOrEvaluation: [
-      "Evaluation Metric: R² Score",
-      "Mean Absolute Error (MAE)",
-      "Mean Squared Error (MSE)"
-    ],
-    highlights: ["Feature Transformation", "Decision Tree Architecture", "Non-linear Split Optimization", "Multi-metric Evaluation"],
-    themeColor: "#8B5CF6",
-    accentGlow: "rgba(139, 92, 246, 0.25)"
+    accentGlow: "rgba(0, 229, 255, 0.3)"
   },
   {
     id: "heart-disease-predictor",
-    number: "03",
-    title: "Heart Disease Predictor",
-    tagline: "Classification Pipeline with Randomized Hyperparameter Search",
+    number: "02",
+    title: "Heart Disease Prediction System",
+    tagline: "Multi-Algorithm Clinical Classification System & Model Comparison",
     category: "Machine Learning",
-    status: "In Progress",
-    algorithm: "Comparative Classification (In Progress)",
-    stack: ["Python", "Scikit-learn", "Pandas"],
+    status: "Live Deployment",
+    algorithm: "Logistic Regression, KNN, Naive Bayes, Decision Tree, SVM",
+    stack: ["Python", "Streamlit", "Scikit-learn", "Pandas", "Joblib", "Matplotlib"],
+    liveUrl: "https://heart-disease-predictor-tbwnk4mk4jrb2tkpxuj9h8.streamlit.app/",
     summary:
-      "An active machine learning classification project exploring clinical indicators to identify the presence of heart disease risk factors.",
+      "A clinical diagnostic support web application comparing five supervised machine learning classifiers to accurately predict heart disease risk factors from physiological and medical indicators.",
     keyDetails: [
-      "Architecting a binary classification pipeline to differentiate at-risk patient metrics from baseline physiological data.",
-      "Exploring and benchmarking multiple supervised classification algorithms within scikit-learn.",
-      "Employing RandomizedSearchCV across hyperparameter distributions to efficiently sample model configurations and tuning spaces.",
-      "Current phase: Hyperparameter tuning and model selection in active execution; final model selection and validation benchmark scores remain pending rigorous cross-validation."
+      "Conducted thorough data cleaning, correlation heatmapping, outlier handling, and duplicate removal on clinical cardiovascular datasets.",
+      "Implemented stratified train-test splitting and robust feature scaling to maintain balanced class proportions without data leakage.",
+      "Trained and benchmarked 5 distinct machine learning algorithms: Logistic Regression, K-Nearest Neighbors (KNN), Gaussian Naive Bayes, Decision Trees, and Support Vector Machines (SVM).",
+      "Compared multi-model performance using Accuracy and F1 Score with comparative visualization charts.",
+      "Serialized and persisted the highest-performing model, scaler transformers, and feature column artifacts using Joblib for production inference."
     ],
     metricsOrEvaluation: [
-      "Status: Model selection & hyperparameter exploration in progress",
-      "Tuning Engine: RandomizedSearchCV",
-      "Benchmark: Multi-algorithm cross-validation (Pending Final Selection)"
+      "Algorithms Benchmarked: Logistic Regression, KNN, Naive Bayes, Decision Tree, SVM",
+      "Primary Metrics: Accuracy Score & F1 Score",
+      "Validation: Stratified Train-Test Split with Feature Scaling",
+      "Deployment Pipeline: Streamlit Web UI + Joblib Artifact Serialization"
     ],
-    highlights: ["Active Research & Development", "RandomizedSearchCV", "Cross-Algorithm Benchmark", "Clinical Feature Ingestion"],
+    highlights: [
+      "5-Algorithm Comparison",
+      "Accuracy & F1 Auditing",
+      "Data Cleaning & Scaling",
+      "Joblib Artifact Pipeline",
+      "Interactive Streamlit App"
+    ],
     themeColor: "#EC4899",
-    accentGlow: "rgba(236, 72, 153, 0.25)"
+    accentGlow: "rgba(236, 72, 153, 0.3)"
   },
   {
-    id: "unguarded",
-    number: "04",
-    title: "UNGUARDED",
-    tagline: "3D Dark Fantasy Action Prototype with Autonomous Enemy AI",
-    category: "3D Game Development",
-    status: "Prototype",
-    algorithm: "Finite State Machine & NavMesh AI",
-    stack: ["Unity", "C#", "NavMesh", "Shader Graph"],
+    id: "life-insurance-predictor",
+    number: "03",
+    title: "Life Insurance Cost Predictor",
+    tagline: "Statistical Feature Selection & Decision Tree Premium Estimation",
+    category: "Machine Learning",
+    status: "Live Deployment",
+    algorithm: "Decision Tree Regressor (Chi-Square & Cramér's V Selection)",
+    stack: ["Python", "Scikit-learn", "Pandas", "NumPy", "Flask / Render"],
+    liveUrl: "https://life-insurance-predictor.onrender.com/",
     summary:
-      "An atmospheric 3D game prototype set in a grim fantasy universe, featuring intelligent hostile combatants, environmental systems, and real-time mechanics.",
+      "A predictive insurance pricing web application combining categorical encoding, BMI categorization, and rigorous Chi-Square statistical feature selection with a Decision Tree Regressor to forecast policy charges.",
     keyDetails: [
-      "Engineered autonomous enemy AI behaviors in C# with distinct state transitions (Patrol, Detect, Chase, Melee Engage).",
-      "Implemented Unity NavMesh navigation systems enabling hostile agents to calculate dynamic paths around complex terrain obstacles.",
-      "Programmed responsive combat mechanics, attack timing windows, hit-detection raycasts, and player interaction feedback.",
-      "Designed dynamic environmental systems including real-time day/night lighting cycles and atmospheric mood shaders.",
-      "Current development state: Active combat debugging, AI parameter refinement, and player-loop polish in Unity engine."
+      "Built comprehensive feature engineering workflow: categorical encoding, BMI risk categorization, and continuous feature scaling.",
+      "Executed correlation analysis and Chi-Square statistical hypothesis testing using Cramér's V to select statistically significant predictors.",
+      "Trained a Decision Tree Regressor on isolated significant features to capture non-linear demographic and healthcare interaction thresholds.",
+      "Partitioned the dataset on a 67% training and 33% testing split for unbiased validation.",
+      "Evaluated regression accuracy and residual variance utilizing R² and Adjusted R² scores."
     ],
     metricsOrEvaluation: [
-      "Engine: Unity 3D Engine",
-      "Architecture: Component-driven C# Scripts",
-      "Systems: NavMesh Pathfinding, Combat FSM, Day/Night Atmosphere",
-      "Current Phase: Debugging & Physics/Collision Polish"
+      "Statistical Selection: Chi-Square Test & Cramér's V Association",
+      "Model Architecture: Decision Tree Regressor",
+      "Data Partition: 67% Training / 33% Testing Split",
+      "Evaluation Metrics: R² (Goodness of Fit) & Adjusted R²",
+      "Deployment Platform: Render Cloud"
     ],
-    highlights: ["Autonomous Enemy AI", "NavMesh Pathfinding", "Dark Fantasy Atmosphere", "Real-Time Combat & Lighting"],
-    themeColor: "#FF5500",
-    accentGlow: "rgba(255, 85, 0, 0.35)",
-    isFantasy: true
+    highlights: [
+      "Chi-Square & Cramér's V",
+      "BMI Risk Categorization",
+      "Decision Tree Regressor",
+      "67/33 Train-Test Split",
+      "R² & Adjusted R² Auditing"
+    ],
+    themeColor: "#8B5CF6",
+    accentGlow: "rgba(139, 92, 246, 0.3)"
+  },
+  {
+    id: "car-price-predictor",
+    number: "04",
+    title: "Ford Car Price Predictor",
+    tagline: "Supervised Linear Regression with One-Hot & StandardScaler Pipelines",
+    category: "Machine Learning",
+    status: "Live Deployment",
+    algorithm: "Linear Regression (One-Hot & StandardScaler)",
+    stack: ["Python", "Pandas", "Scikit-learn", "Render"],
+    liveUrl: "https://car-price-predictor-1-wib4.onrender.com",
+    summary:
+      "A production automotive valuation web application predicting Ford used vehicle prices using Linear Regression with one-hot encoding for categorical attributes and StandardScaler for numerical distributions.",
+    keyDetails: [
+      "Engineered automated preprocessing pipeline applying One-Hot Encoding to categorical features (transmission, fuel type) and StandardScaler to continuous attributes (mileage, engine size).",
+      "Divided the automotive dataset into an 80% training and 20% testing split to ensure strict generalizability on unseen vehicles.",
+      "Trained a Linear Regression model to identify linear price dependencies across vehicular specifications.",
+      "Evaluated predictive accuracy comprehensively using R², Adjusted R², Mean Squared Error (MSE), and Root Mean Squared Error (RMSE)."
+    ],
+    metricsOrEvaluation: [
+      "Preprocessing: One-Hot Encoding + StandardScaler Pipeline",
+      "Data Split: 80% Training / 20% Testing Validation",
+      "Evaluation Metrics: R², Adjusted R² (Variance Explained)",
+      "Loss Metrics: Mean Squared Error (MSE) & Root Mean Squared Error (RMSE)",
+      "Deployment Platform: Render Cloud"
+    ],
+    highlights: [
+      "One-Hot & StandardScaler",
+      "80/20 Train-Test Partition",
+      "Linear Regression Model",
+      "R², Adjusted R², MSE, RMSE",
+      "Deployed on Render"
+    ],
+    themeColor: "#10B981",
+    accentGlow: "rgba(16, 185, 129, 0.3)"
   }
 ];

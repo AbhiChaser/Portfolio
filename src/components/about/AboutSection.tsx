@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { personalData } from "@/data/personal";
 import styles from "./AboutSection.module.scss";
-import { Brain, Sparkles, Gamepad2, Database } from "lucide-react";
+import { Brain, Sparkles, Gamepad2, Database, ExternalLink } from "lucide-react";
 
 export const AboutSection: React.FC = () => {
   return (
@@ -52,7 +52,7 @@ export const AboutSection: React.FC = () => {
             </blockquote>
 
             <p style={{ color: "#94a3b8", fontSize: "1rem", lineHeight: "1.7", marginBottom: "1.5rem" }}>
-              My engineering approach centers on disciplined curiosity: moving from fundamental mathematical foundations into applied predictive models, while simultaneously exploring real-time 3D simulation through physics and component-based game engines.
+              My engineering approach centers on disciplined curiosity: moving from fundamental mathematical foundations into applied predictive models, while simultaneously creating immersive 3D interactive experiences through my game studio, ARGA.
             </p>
 
             <div className={styles.focusGrid}>
@@ -72,11 +72,23 @@ export const AboutSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className={styles.focusItem}>
-                <Gamepad2 className={styles.focusItemIcon} size={24} />
-                <h3 className={styles.focusItemTitle}>Game Engineering</h3>
+              <div className={`${styles.focusItem} ${styles.studioFocusItem}`}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <Gamepad2 className={styles.focusItemIcon} size={24} />
+                  <a
+                    href="https://arga-studios.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.studioLinkBtn}
+                    title="Visit ARGA Studios"
+                  >
+                    <span>Visit Studio</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+                <h3 className={styles.focusItemTitle}>Game Studio ARGA</h3>
                 <p className={styles.focusItemDesc}>
-                  Interactive 3D prototypes in Unity and C#, finite state machine AI, and environmental lighting.
+                  Independent game development initiative building immersive 3D gameplay experiences, dark fantasy environments, and autonomous enemy AI.
                 </p>
               </div>
 

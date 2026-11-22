@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import { projectsData, Project } from "@/data/projects";
 import styles from "./ProjectsSection.module.scss";
-import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock } from "lucide-react";
+import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock, ExternalLink } from "lucide-react";
 
 export const ProjectsSection: React.FC = () => {
-  const [expandedId, setExpandedId] = useState<string | null>("car-price-predictor");
+  const [expandedId, setExpandedId] = useState<string | null>("optimal");
 
   const toggleExpand = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
@@ -18,13 +18,13 @@ export const ProjectsSection: React.FC = () => {
         <div className="section-header">
           <div className="section-eyebrow">
             <span className="bullet" />
-            <span>Featured Case Studies</span>
+            <span>Live Deployments & Case Studies</span>
           </div>
           <h2 className="section-title">
-            Engineered <span className="gradient-highlight">Projects & Prototypes</span>
+            Machine Learning <span className="gradient-highlight">Deployments & Systems</span>
           </h2>
           <p className="section-subtitle">
-            A comprehensive look at predictive machine learning pipelines, regression models, exploratory hyperparameter tuning, and a 3D dark fantasy action prototype.
+            Interactive machine learning platforms, multi-model clinical diagnostics, statistical regression systems, and automotive valuation web applications deployed on live cloud infrastructure.
           </p>
         </div>
 
@@ -47,7 +47,13 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
+                  <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+                    {project.status === "Live Deployment" && (
+                      <span className={`${styles.statusBadge} ${styles.liveBadge}`}>
+                        <CheckCircle2 size={12} />
+                        Live Deployment
+                      </span>
+                    )}
                     {project.status === "Completed" && (
                       <span className={`${styles.statusBadge} ${styles.completed}`}>
                         <CheckCircle2 size={12} />
@@ -65,6 +71,18 @@ export const ProjectsSection: React.FC = () => {
                         <ShieldAlert size={12} />
                         3D Prototype
                       </span>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.liveButton}
+                        title={`Open live app for ${project.title}`}
+                      >
+                        <span>Launch App</span>
+                        <ExternalLink size={12} />
+                      </a>
                     )}
                   </div>
                 </div>
@@ -164,11 +182,24 @@ export const ProjectsSection: React.FC = () => {
                           borderRadius: "6px",
                           background: "rgba(255, 255, 255, 0.04)",
                           border: "1px solid rgba(255, 255, 255, 0.08)",
+                          cursor: "pointer",
                         }}
                       >
                         <span>{isExpanded ? "Collapse Details" : "Expand Case Study"}</span>
                         {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                       </button>
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.mobileLiveButton}
+                        >
+                          <span>Live App</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

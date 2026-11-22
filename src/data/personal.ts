@@ -13,6 +13,7 @@ export interface PersonalData {
   email: string;
   github: string;
   linkedin: string;
+  argaStudios?: string;
   portrait: string;
   portraitFallback: string;
   location: string;
@@ -37,6 +38,7 @@ export const personalData: PersonalData = {
   email: "abhinavrajbeast1290@gmail.com",
   github: "https://github.com/AbhiChaser",
   linkedin: "https://www.linkedin.com/in/abhinav-raj-1ab063373/",
+  argaStudios: "https://arga-studios.netlify.app/",
   portrait: "/images/abhinav-raj-portrait.webp",
   portraitFallback: "/images/abhinav-raj-portrait.jpg",
   location: "Pune, Maharashtra, India",

@@ -123,6 +123,45 @@
     background: rgba(22, 24, 36, 0.8);
     transform: translateY(-3px);
   }
+
+  &.studioFocusItem {
+    border-color: rgba(255, 85, 0, 0.25);
+    background: radial-gradient(circle at top right, rgba(255, 85, 0, 0.08), rgba(14, 15, 22, 0.7));
+
+    &:hover {
+      border-color: rgba(255, 85, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(255, 85, 0, 0.15);
+    }
+
+    .focusItemIcon {
+      color: #ff8833;
+    }
+  }
+}
+
+.studioLinkBtn {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff8833;
+  background: rgba(255, 85, 0, 0.12);
+  border: 1px solid rgba(255, 85, 0, 0.35);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  transition: all $transition-standard;
+
+  &:hover {
+    background: #ff5500;
+    color: #ffffff;
+    border-color: #ff5500;
+    box-shadow: 0 0 12px rgba(255, 85, 0, 0.4);
+    transform: translateY(-1px);
+  }
 }
 
 .focusItemIcon {

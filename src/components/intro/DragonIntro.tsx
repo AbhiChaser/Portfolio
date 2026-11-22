@@ -205,6 +205,27 @@ export const DragonIntro: React.FC<DragonIntroProps> = ({
     onIntroComplete?.();
   };
 
+  // Video End Action – show personal board at 4th sec
+  const handleVideoEnd = () => {
+    setIsComplete(true);
+    setSceneIndex(4);
+    // Dim overlay like after scene 2
+    if (darknessOverlayRef.current) {
+      darknessOverlayRef.current.style.opacity = "0.15";
+    }
+    // Reveal foreground content
+    if (foregroundRevealRef.current) {
+      foregroundRevealRef.current.style.opacity = "1";
+      foregroundRevealRef.current.style.pointerEvents = "auto";
+    }
+    // Show scroll indicator
+    if (scrollIndicatorRef.current) {
+      scrollIndicatorRef.current.style.opacity = "1";
+    }
+    onIntroComplete?.();
+  };
+
+
   // Replay Intro Action
   const handleReplayIntro = () => {
     setIsComplete(false);
@@ -238,7 +259,6 @@ export const DragonIntro: React.FC<DragonIntroProps> = ({
 
   return (
     <section ref={containerRef} className={styles.introContainer} id="home">
-      {/* 3D WebGL Dragon Scene */}
       <DragonCanvas
         sceneState={sceneState}
         isBackgroundMode={isComplete || sceneIndex >= 5}
