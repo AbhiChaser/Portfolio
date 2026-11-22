@@ -174,16 +174,23 @@
   letter-spacing: -0.02em;
   color: #ffffff;
   margin-bottom: 0.5rem;
+  transition: all $transition-standard;
+
+  &:hover {
+    @include rainbow-text;
+  }
 }
 
 .projectTagline {
   font-size: 1.0625rem;
-  color: $accent-cyan;
+  @include rainbow-text-static;
   margin-bottom: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
 
   .fantasyCard & {
     color: #ff8833;
+    -webkit-text-fill-color: initial;
+    background: none;
   }
 }
 

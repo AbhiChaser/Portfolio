@@ -161,5 +161,36 @@ export const projectsData: Project[] = [
     ],
     themeColor: "#10B981",
     accentGlow: "rgba(16, 185, 129, 0.3)"
+  },
+  {
+    id: "unguarded",
+    number: "05",
+    title: "UNGUARDED",
+    tagline: "3D Dark Fantasy Action Prototype with Autonomous Enemy AI",
+    category: "3D Game Development",
+    status: "Prototype",
+    algorithm: "Finite State Machine & NavMesh AI",
+    stack: ["Unity", "C#", "NavMesh", "Shader Graph", "Blender"],
+    liveUrl: "https://arga-studios.netlify.app/",
+    summary:
+      "An atmospheric 3D game prototype set in a grim dark fantasy universe, developed under ARGA Studios, featuring intelligent hostile combatants, environmental systems, and real-time mechanics.",
+    keyDetails: [
+      "Engineered autonomous enemy AI behaviors in C# with distinct state transitions (Patrol, Detect, Chase, Melee Engage).",
+      "Implemented Unity NavMesh navigation systems enabling hostile agents to calculate dynamic paths around complex terrain obstacles.",
+      "Programmed responsive combat mechanics, attack timing windows, hit-detection raycasts, and player interaction feedback.",
+      "Designed dynamic environmental systems including real-time day/night lighting cycles and atmospheric mood shaders.",
+      "Current development state: Active combat debugging, AI parameter refinement, and player-loop polish in Unity engine, showcased on ARGA Studios."
+    ],
+    metricsOrEvaluation: [
+      "Studio: ARGA Studios (arga-studios.netlify.app)",
+      "Engine: Unity 3D Engine",
+      "Architecture: Component-driven C# Scripts",
+      "Systems: NavMesh Pathfinding, Combat FSM, Day/Night Atmosphere",
+      "Current Phase: Debugging & Physics/Collision Polish"
+    ],
+    highlights: ["ARGA Studios Flagship", "Autonomous Enemy AI", "NavMesh Pathfinding", "Dark Fantasy Atmosphere", "Real-Time Combat & Lighting"],
+    themeColor: "#FF5500",
+    accentGlow: "rgba(255, 85, 0, 0.35)",
+    isFantasy: true
   }
 ];

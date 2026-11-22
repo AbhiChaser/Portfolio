@@ -144,12 +144,19 @@ img, video {
   margin-bottom: 0.75rem;
 
   .bullet {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: $accent-cyan;
-    box-shadow: 0 0 10px $accent-cyan;
+    background: $rainbow-glow;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
     display: inline-block;
+  }
+
+  span:not(.bullet) {
+    background: $rainbow-text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
   }
 }
 
@@ -160,9 +167,7 @@ img, video {
   line-height: 1.1;
 
   .gradient-highlight {
-    background: linear-gradient(135deg, #ffffff 30%, $accent-cyan 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    @include rainbow-text;
   }
 
   .rainbow-highlight {

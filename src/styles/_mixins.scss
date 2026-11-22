@@ -67,6 +67,15 @@ $bp-2xl: 1536px;
 }
 
 @mixin rainbow-text {
+  background: $rainbow-text-animated;
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbowShift 8s linear infinite;
+}
+
+@mixin rainbow-text-static {
   background: $rainbow-text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

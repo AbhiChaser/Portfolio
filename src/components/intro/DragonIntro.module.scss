@@ -183,6 +183,8 @@
   letter-spacing: -0.04em;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
+  @include rainbow-text;
+  text-shadow: 0 0 40px rgba(0, 229, 255, 0.35);
 }
 
 .heroTagline {

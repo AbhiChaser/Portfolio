@@ -355,6 +355,14 @@ export const DragonIntro: React.FC<DragonIntroProps> = ({
               >
                 <span>LinkedIn</span>
               </a>
+              <a
+                href={personalData.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryButton}
+              >
+                <span>Instagram</span>
+              </a>
               <a href="#contact" className={styles.secondaryButton}>
                 <span>Contact Me</span>
               </a>

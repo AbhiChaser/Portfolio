@@ -39,6 +39,11 @@
   letter-spacing: -0.02em;
   color: #ffffff;
 
+  span:not(.brandDot) {
+    @include rainbow-text;
+    letter-spacing: 0.05em;
+  }
+
   .brandDot {
     width: 8px;
     height: 8px;
@@ -65,15 +70,17 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: $text-secondary;
-  transition: color 0.25s ease;
+  transition: all 0.25s ease;
   padding: 0.35rem 0;
 
   &:hover {
     color: #ffffff;
+    @include rainbow-text;
   }
 
   &.active {
-    color: $accent-cyan;
+    color: #ffffff;
+    @include rainbow-text;
 
     &::after {
       content: '';
@@ -82,8 +89,8 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: $accent-cyan;
-      box-shadow: 0 0 8px $accent-cyan;
+      background: $rainbow-glow;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
       border-radius: 2px;
     }
   }
