@@ -15,6 +15,7 @@ export interface Project {
   themeColor: string;
   accentGlow: string;
   liveUrl?: string;
+  githubUrl?: string;
   isFantasy?: boolean;
 }
 
@@ -227,7 +228,8 @@ export const projectsData: Project[] = [
       "Information Extraction"
     ],
     themeColor: "#00E5FF",
-    accentGlow: "rgba(0, 229, 255, 0.3)"
+    accentGlow: "rgba(0, 229, 255, 0.3)",
+    githubUrl: "https://github.com/AbhiChaser/DocuMind"
   },
   {
     id: "physicsmind",
@@ -235,7 +237,7 @@ export const projectsData: Project[] = [
     title: "PhysicsMind",
     tagline: "Deep Learning Meets Physics",
     category: "Deep Learning | Artificial Intelligence | Physics",
-    status: "Completed",
+    status: "Live Deployment",
     algorithm: "Neural Network Modelling & Prediction",
     stack: ["Python", "TensorFlow/Keras", "NumPy", "Pandas", "Matplotlib", "Streamlit"],
     labs: [
@@ -271,7 +273,8 @@ export const projectsData: Project[] = [
       "Manual Architecture Controls"
     ],
     themeColor: "#8B5CF6",
-    accentGlow: "rgba(139, 92, 246, 0.3)"
+    accentGlow: "rgba(139, 92, 246, 0.3)",
+    liveUrl: "https://physicsmind-99y46esknkvy6hvu6mgybe.streamlit.app/"
   },
   {
     id: "thundergod",

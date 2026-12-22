@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { projectsData, Project } from "@/data/projects";
 import styles from "./ProjectsSection.module.scss";
-import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock, ExternalLink, Gamepad2, FlaskConical } from "lucide-react";
+import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock, ExternalLink, Gamepad2, FlaskConical, Code2 } from "lucide-react";
 
 export const ProjectsSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>("optimal");
@@ -88,6 +88,18 @@ export const ProjectsSection: React.FC = () => {
                       >
                         <span>Launch App</span>
                         <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.liveButton}
+                        title={`View GitHub repository for ${project.title}`}
+                      >
+                        <Code2 size={12} />
+                        <span>GitHub</span>
                       </a>
                     )}
                   </div>
@@ -221,6 +233,17 @@ export const ProjectsSection: React.FC = () => {
                         >
                           <span>Live App</span>
                           <ExternalLink size={12} />
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.mobileLiveButton}
+                        >
+                          <Code2 size={12} />
+                          <span>GitHub</span>
                         </a>
                       )}
                     </div>
