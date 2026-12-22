@@ -209,6 +209,49 @@
   margin-bottom: 2rem;
 }
 
+.labsContainer {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.labsHeader {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-violet;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.labsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.labBadge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: $text-primary;
+  transition: all $transition-standard;
+
+  &:hover {
+    border-color: $accent-cyan;
+    background: rgba(0, 229, 255, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
 .detailItem {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);

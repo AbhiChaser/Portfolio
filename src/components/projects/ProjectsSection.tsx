@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { projectsData, Project } from "@/data/projects";
 import styles from "./ProjectsSection.module.scss";
-import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock, ExternalLink } from "lucide-react";
+import { Cpu, ShieldAlert, ChevronDown, ChevronUp, Layers, CheckCircle2, Clock, ExternalLink, Gamepad2, FlaskConical } from "lucide-react";
 
 export const ProjectsSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>("optimal");
@@ -24,7 +24,7 @@ export const ProjectsSection: React.FC = () => {
             Machine Learning <span className="gradient-highlight">Deployments & Systems</span>
           </h2>
           <p className="section-subtitle">
-            Interactive machine learning platforms, multi-model clinical diagnostics, statistical regression systems, and automotive valuation web applications deployed on live cloud infrastructure.
+            Interactive machine learning platforms, Generative AI & RAG assistants, deep learning physics labs, and 3D Unity action games built and deployed end-to-end.
           </p>
         </div>
 
@@ -72,6 +72,12 @@ export const ProjectsSection: React.FC = () => {
                         3D Prototype
                       </span>
                     )}
+                    {project.status === "Playable APK Build Completed" && (
+                      <span className={`${styles.statusBadge} ${styles.completed}`}>
+                        <Gamepad2 size={12} />
+                        Playable APK Build Completed
+                      </span>
+                    )}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -100,6 +106,23 @@ export const ProjectsSection: React.FC = () => {
                       </div>
                     ))}
                   </div>
+
+                  {/* Optional Physics Labs / Domain Modules */}
+                  {project.labs && project.labs.length > 0 && (
+                    <div className={styles.labsContainer}>
+                      <div className={styles.labsHeader}>
+                        <FlaskConical size={14} />
+                        <span>Interactive Physics Labs ({project.labs.length})</span>
+                      </div>
+                      <div className={styles.labsGrid}>
+                        {project.labs.map((lab) => (
+                          <span key={lab} className={styles.labBadge}>
+                            {lab}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Expandable Case Study Details */}
                   {isExpanded && project.metricsOrEvaluation && (

@@ -3,10 +3,11 @@ export interface Project {
   number: string;
   title: string;
   tagline: string;
-  category: "Machine Learning" | "ML Platform & Benchmarking" | "3D Game Development";
-  status: "Completed" | "Live Deployment" | "In Progress" | "Prototype";
+  category: string;
+  status: "Completed" | "Live Deployment" | "In Progress" | "Prototype" | "Playable APK Build Completed";
   algorithm?: string;
   stack: string[];
+  labs?: string[];
   summary: string;
   keyDetails: string[];
   metricsOrEvaluation?: string[];
@@ -189,6 +190,120 @@ export const projectsData: Project[] = [
       "Current Phase: Debugging & Physics/Collision Polish"
     ],
     highlights: ["ARGA Studios Flagship", "Autonomous Enemy AI", "NavMesh Pathfinding", "Dark Fantasy Atmosphere", "Real-Time Combat & Lighting"],
+    themeColor: "#FF5500",
+    accentGlow: "rgba(255, 85, 0, 0.35)",
+    isFantasy: true
+  },
+  {
+    id: "documind",
+    number: "06",
+    title: "DocuMind",
+    tagline: "AI-Powered Document Assistant",
+    category: "Generative AI | RAG | NLP",
+    status: "Completed",
+    algorithm: "RAG Pipeline & Vector Embeddings",
+    stack: ["Python", "Google Gemini", "LangChain", "ChromaDB", "Streamlit", "Vector Embeddings"],
+    summary:
+      "An AI-powered document question-answering application that allows users to upload PDF, TXT, and DOCX files and interact with their content through a conversational interface.",
+    keyDetails: [
+      "Multi-format document uploading supporting PDF, TXT, and DOCX files.",
+      "End-to-end Retrieval-Augmented Generation (RAG) pipeline orchestrated with LangChain and Google Gemini.",
+      "Context-aware conversational question answering grounded directly in uploaded document content.",
+      "Semantic document retrieval powered by ChromaDB and dense Vector Embeddings.",
+      "AI-powered information extraction for rapid comprehension and synthesis."
+    ],
+    metricsOrEvaluation: [
+      "Supported Formats: PDF, TXT, DOCX",
+      "Pipeline: Retrieval-Augmented Generation (RAG)",
+      "LLM & Framework: Google Gemini & LangChain",
+      "Vector Store: ChromaDB with Semantic Vector Embeddings",
+      "Interface: Conversational Streamlit Web Application"
+    ],
+    highlights: [
+      "Multi-Format Upload",
+      "RAG Pipeline",
+      "Conversational Q&A",
+      "Semantic Retrieval",
+      "Information Extraction"
+    ],
+    themeColor: "#00E5FF",
+    accentGlow: "rgba(0, 229, 255, 0.3)"
+  },
+  {
+    id: "physicsmind",
+    number: "07",
+    title: "PhysicsMind",
+    tagline: "Deep Learning Meets Physics",
+    category: "Deep Learning | Artificial Intelligence | Physics",
+    status: "Completed",
+    algorithm: "Neural Network Modelling & Prediction",
+    stack: ["Python", "TensorFlow/Keras", "NumPy", "Pandas", "Matplotlib", "Streamlit"],
+    labs: [
+      "Mechanics Lab",
+      "Wave Lab",
+      "Optics Lab",
+      "Field Lab",
+      "Thermal Lab",
+      "Flow Lab",
+      "Quantum Lab",
+      "Semiconductor Lab"
+    ],
+    summary:
+      "An interactive deep learning platform that explores the application of neural networks across different domains of physics. It allows users to understand, experiment with, and explore how machine learning can model complex physical phenomena.",
+    keyDetails: [
+      "Domain-specific physics laboratories spanning eight core areas from classical mechanics to quantum and semiconductor physics.",
+      "Neural network-based modelling and prediction built with TensorFlow/Keras.",
+      "Interactive experimentation and visualizations powered by Matplotlib and Streamlit.",
+      "Exploration of deep learning applications in modelling complex physical phenomena.",
+      "Optional manual neural architecture and training controls for hands-on experimentation."
+    ],
+    metricsOrEvaluation: [
+      "Laboratories: 8 Domain-Specific Physics Labs",
+      "Deep Learning Engine: TensorFlow / Keras",
+      "Scientific Stack: NumPy, Pandas, Matplotlib",
+      "Controls: Optional Manual Neural Architecture & Training",
+      "Interface: Interactive Streamlit Platform"
+    ],
+    highlights: [
+      "8 Physics Labs",
+      "Neural Network Modelling",
+      "Interactive Visualizations",
+      "Manual Architecture Controls"
+    ],
+    themeColor: "#8B5CF6",
+    accentGlow: "rgba(139, 92, 246, 0.3)"
+  },
+  {
+    id: "thundergod",
+    number: "08",
+    title: "ThunderGod",
+    tagline: "3D Action Game — Dynamic Combat & Enemy Encounters",
+    category: "Game Development | Unity | C#",
+    status: "Playable APK Build Completed",
+    algorithm: "Dynamic Combat & Deadinel AI",
+    stack: ["Unity", "C#", "3D Game Development"],
+    summary:
+      "A 3D action game developed under ARGA (Abhinav Raj Gaming and Animations Studio), featuring dynamic combat, enemy encounters, and multiple attack mechanics.",
+    keyDetails: [
+      "Immersive 3D gameplay environment engineered in Unity with C#.",
+      "Two distinct enemy categories: Ground and Air Deadinels.",
+      "Multiple attack mechanics: Splash, Lightning Hit, and Run-Strike.",
+      "Dynamic combat encounters and responsive gameplay interactions.",
+      "Playable Android APK build completed under ARGA (Abhinav Raj Gaming and Animations Studio)."
+    ],
+    metricsOrEvaluation: [
+      "Studio: ARGA (Abhinav Raj Gaming and Animations Studio)",
+      "Engine & Language: Unity 3D & C#",
+      "Enemy Categories: Ground Deadinels & Air Deadinels",
+      "Attack Mechanics: Splash, Lightning Hit, Run-Strike",
+      "Project Status: Playable APK build completed"
+    ],
+    highlights: [
+      "3D Gameplay Environment",
+      "Ground & Air Deadinels",
+      "Splash / Lightning / Run-Strike",
+      "Playable APK Build"
+    ],
     themeColor: "#FF5500",
     accentGlow: "rgba(255, 85, 0, 0.35)",
     isFantasy: true
